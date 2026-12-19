@@ -1,7 +1,9 @@
-# StillGate 0.8.18 (beta)
+# StillGate 0.8.19 (beta)
 
-StillGate is a menu bar app for Apple silicon Macs running macOS 14 or later. It watches your selected tunnel and checks the exit country with Cloudflare.
+StillGate runs on Apple silicon Macs with macOS 14 or later.
 
-Launch selected apps through StillGate to restrict their network access. Apps you already have open keep their existing permissions. Keep your current protection enabled while testing.
+This beta checks which app owns a local proxy port before connecting. If macOS can’t confirm the owner, StillGate keeps that route closed. Use the system tunnel in that case. Isolated Codex desktop launches now get the local proxy settings explicitly.
 
-This beta has no system-wide network filter. It cannot guarantee zero packet leaks. The app is ad hoc signed and has no Apple notarization. macOS may block it. Leave your Mac’s security settings enabled.
+Launch selected apps through StillGate. Already open apps keep their existing network permissions. Keep your current protection enabled while testing.
+
+This build has no active system filter and cannot guarantee zero packet leaks. It is ad hoc signed and has no Apple notarization. macOS may block it. Leave your Mac’s security settings enabled.
