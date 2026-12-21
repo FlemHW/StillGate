@@ -1,9 +1,24 @@
-# StillGate 0.8.19 (beta)
+![StillGate for macOS 14 and later on Apple silicon. The connected panel shows three selected apps.](images/cover.png)
 
-StillGate runs on Apple silicon Macs with macOS 14 or later.
+**[Get the Mac beta](https://github.com/FlemHW/StillGate/releases/tag/v0.8.19)** &nbsp; · &nbsp; [First launch](GUIDE.md) &nbsp; · &nbsp; [Release history](https://github.com/FlemHW/StillGate/releases)
 
-This beta checks which app owns a local proxy port before connecting. If macOS can’t confirm the owner, StillGate keeps that route closed. Use the system tunnel in that case. Isolated Codex desktop launches now get the local proxy settings explicitly.
+StillGate lives in the Mac menu bar. Choose the apps that should pause if your tunnel drops. Once the route and exit country pass two matching checks, StillGate resumes the processes it paused.
 
-Launch selected apps through StillGate. Already open apps keep their existing network permissions. Keep your current protection enabled while testing.
+- **Pick individual apps.** Choose desktop apps and command-line tools separately. Keep your connection client running.
+- **Launch with isolation.** Give a fresh session a local relay for compatible HTTPS traffic. StillGate closes that relay when it loses the verified route.
+- **Check each session.** Diagnostics shows which apps are isolated. Local history helps explain a pause and the recovery that followed.
 
-This build has no active system filter and cannot guarantee zero packet leaks. It is ad hoc signed and has no Apple notarization. macOS may block it. Leave your Mac’s security settings enabled.
+> [!IMPORTANT]
+> **Beta 0.8.19 · Apple silicon · macOS 14 or later.** This build has no active system filter. Pausing an app cannot recall data already queued for delivery. Keep your existing protection enabled while testing. The app is ad hoc signed and has no Apple notarization. If macOS blocks it, leave system security settings enabled.
+
+## Inside the app
+
+<p align="center">
+  <img src="images/dark-launch.png" width="320" alt="An app’s detail view with the Launch with isolation button">
+  &nbsp;
+  <img src="images/dark-paused.png" width="320" alt="Apps paused with the stopped process count beside each app">
+</p>
+
+<p align="center"><sub>Native panels with sample data. Click a screenshot to see it at full size.</sub></p>
+
+**New to StillGate?** [Set up one app and check its status](GUIDE.md). The guide also covers [updates and recovery](GUIDE.md#updates-and-recovery).
