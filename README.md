@@ -1,24 +1,56 @@
-![StillGate for macOS 14 and later on Apple silicon. The connected panel shows three selected apps.](images/cover.png)
-
-**[Get the Mac beta](https://github.com/FlemHW/StillGate/releases/tag/v0.8.19)** &nbsp; · &nbsp; [First launch](GUIDE.md) &nbsp; · &nbsp; [Release history](https://github.com/FlemHW/StillGate/releases)
-
-StillGate lives in the Mac menu bar. Choose the apps that should pause if your tunnel drops. Once the route and exit country pass two matching checks, StillGate resumes the processes it paused.
-
-- **Pick individual apps.** Choose desktop apps and command-line tools separately. Keep your connection client running.
-- **Launch with isolation.** Give a fresh session a local relay for compatible HTTPS traffic. StillGate closes that relay when it loses the verified route.
-- **Check each session.** Diagnostics shows which apps are isolated. Local history helps explain a pause and the recovery that followed.
-
-> [!IMPORTANT]
-> **Beta 0.8.19 · Apple silicon · macOS 14 or later.** This build has no active system filter. Pausing an app cannot recall data already queued for delivery. Keep your existing protection enabled while testing. The app is ad hoc signed and has no Apple notarization. If macOS blocks it, leave system security settings enabled.
-
-## Inside the app
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="images/cover.png">
+  <img src="images/cover.gif" width="100%" alt="StillGate for Mac pauses selected apps when the tunnel drops and resumes them after two matching checks.">
+</picture>
 
 <p align="center">
-  <img src="images/dark-launch.png" width="320" alt="An app’s detail view with the Launch with isolation button">
-  &nbsp;
-  <img src="images/dark-paused.png" width="320" alt="Apps paused with the stopped process count beside each app">
+  <a href="https://github.com/FlemHW/StillGate/releases/latest/download/StillGate.zip"><img src="images/get.png" width="236" alt="Download StillGate for Mac"></a>
+</p>
+<p align="center">
+  <strong>Apple silicon · macOS 14 or later · Experimental</strong><br>
+  <a href="GUIDE.md">Setup guide</a> &nbsp; · &nbsp; <a href="https://github.com/FlemHW/StillGate/releases/latest">Release notes &amp; checksums</a> &nbsp; · &nbsp; <a href="GUIDE.md#updates-and-recovery">Update an existing copy</a>
 </p>
 
-<p align="center"><sub>Native panels with sample data. Click a screenshot to see it at full size.</sub></p>
+StillGate lives in the Mac menu bar. Choose which apps should wait when your tunnel drops. For example, you can pause Claude and Codex CLI while you keep working in your editor.
 
-**New to StillGate?** [Set up one app and check its status](GUIDE.md). The guide also covers [updates and recovery](GUIDE.md#updates-and-recovery).
+> [!IMPORTANT]
+> **Keep your existing protection on while testing.** This build has no active system filter. Pausing an app cannot recall data already queued for delivery. The app is ad hoc signed and has no Apple notarization. If macOS blocks it, keep security settings enabled.
+
+## Start with one app
+
+1. **Choose your connection.** Connect WARP or Happ, or add an installed tunnel client with **+**. Open **Settings → Route and country** to review the route.
+2. **Choose an app.** Desktop apps and command-line tools have separate entries. Click the central status to turn monitoring on.
+3. **Launch with isolation.** Save your work and quit the test app. Open its row in StillGate, launch it again and look for **Isolated** on its row. Confirm the app count in **Diagnostics**.
+
+<p align="center">
+  <img src="images/dark-launch.png" width="320" alt="The selected app’s detail view with Launch with isolation">
+  &nbsp;
+  <img src="images/dark-paused.png" width="320" alt="Apps paused with a stopped process count for each entry">
+</p>
+<p align="center"><sub>Native panels with sample data. <a href="GUIDE.md#what-happens-during-an-interruption">Watch a pause and recovery</a>.</sub></p>
+
+## What happens to each session
+
+| Status | When the connection changes |
+| --- | --- |
+| **Isolated** | A fresh launch uses its own local relay for compatible HTTPS requests. StillGate closes that path when the route loses verification. |
+| **Pause only** | StillGate can suspend a detected process. A regular launch still has its original network access. |
+| **Mixed access** | Some instances are running outside the relay. Save your work, quit those instances and launch again through StillGate. |
+
+**Connected** describes the route. Check each app separately. When the route and exit country pass two matching checks, StillGate resumes processes it paused. An interrupted request may need a retry.
+
+## A smaller menu
+
+Use the sun or moon for light and dark themes. **Settings → Compact** keeps just the essentials. Switch to **Expanded** to manage individual apps and inspect the connection.
+
+<p align="center">
+  <img src="images/light-compact.png" width="280" alt="Compact light view while connected">
+  &nbsp;
+  <img src="images/light-compact-paused.png" width="280" alt="Compact light view during a pause">
+</p>
+
+## Before you switch
+
+- **Already using Zaslon?** Leave it running. [Review existing DNS rules](GUIDE.md#using-stillgate-alongside-zaslon) before making any change.
+- **Want to understand a pause?** Open **Diagnostics** for coverage and **Events** for the local history. [See what the tests measured](GUIDE.md#what-the-tests-cover).
+- **Updating StillGate?** Use **Settings → Check for updates**. You choose when to install. [Get the latest ZIP](https://github.com/FlemHW/StillGate/releases/latest/download/StillGate.zip) or [browse all releases](https://github.com/FlemHW/StillGate/releases).
