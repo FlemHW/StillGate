@@ -60,6 +60,7 @@ Save your work and quit the test app. Wait for a verified route. Open the app’
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="images/recovery.png">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="images/recovery.svg">
   <img src="images/recovery.gif" width="100%" alt="The selected apps pause, StillGate checks the route twice, then resumes the processes it paused.">
 </picture>
 

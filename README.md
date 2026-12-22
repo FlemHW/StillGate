@@ -1,5 +1,6 @@
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="images/cover.png">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="images/cover.svg">
   <img src="images/cover.gif" width="100%" alt="StillGate for Mac pauses selected apps when the tunnel drops and resumes them after two matching checks.">
 </picture>
 
