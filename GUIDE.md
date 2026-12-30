@@ -2,7 +2,7 @@
 
 [Back to StillGate](README.md) · [Latest download](https://github.com/FlemHW/StillGate/releases/latest/download/StillGate.zip) · [All releases](https://github.com/FlemHW/StillGate/releases)
 
-Try an app you can safely close. Save your work and keep your existing protection on for the entire test. The screenshots and animations use sample data.
+Try an app you can safely close. Save your work and keep your existing protection on for the entire test. The screenshots and animations show an earlier interface with sample data.
 
 ## Before you open StillGate
 
@@ -14,10 +14,10 @@ The download button gets the latest `StillGate.zip`. Open the [corresponding rel
 shasum -a 256 ~/Downloads/StillGate.zip
 ```
 
-For [0.8.20](https://github.com/FlemHW/StillGate/releases/tag/v0.8.20), both ZIP files have this SHA-256 value.
+For [0.8.23, build 71](https://github.com/FlemHW/StillGate/releases/tag/v0.8.23), both ZIP files have this SHA-256 value.
 
 ```text
-ac06cfa33ab0dc6c8d102a891152d17a53febc827290be5f783a18ab070d9ac7
+81f14c050d36362debc9182234a90214dc1457f14d12b9196b4027e4835967ea
 ```
 
 Stop if the value differs for your version. A matching checksum confirms that you downloaded the expected file. It does not establish an Apple signing identity.
@@ -40,9 +40,11 @@ Click the central status to turn monitoring on. Review the confirmation. A selec
 
 <img src="images/dark-ready.png" width="338" alt="The expanded panel with the connection, application list and Diagnostics button">
 
-## 3. Start an isolated session
+## 3. Choose a launch mode
 
-Save your work and quit the test app. Wait for a verified route. Open the app’s row and click **Launch with isolation**. If it is still open, **Reopen after quit** waits up to one minute for you to quit it yourself. A command-line tool opens a new Terminal session.
+Save your work and quit the test app. Wait for a verified route. Open the app row. Compatible apps and CLI tools offer **Launch with isolation**. A CLI opens a fresh Terminal session. Some desktop apps offer **Open through relay** for compatible HTTPS requests. They retain their original network permissions.
+
+If the app is already running, **Reopen after quit** or **Use relay after quit** gives you one minute to quit it yourself.
 
 <img src="images/dark-launch.png" width="338" alt="Launch with isolation in the selected app’s detail view">
 
@@ -52,9 +54,10 @@ Save your work and quit the test app. Wait for a verified route. Open the app’
 | --- | --- |
 | **Isolated** | Check **Diagnostics** for a verified route, the isolated app count and the direct connection test. |
 | **Mixed access** | Save and quit remaining instances. Start the app again through StillGate. |
-| **Pause only** | This session keeps its original network access. Relaunch it through StillGate for isolation. |
+| **Relay and pause** | The app has used the relay. Check for direct connections in **Settings → Diagnostics**. |
+| **Pause on disconnect** | This session keeps its original network access. Use isolation if the app supports it. |
 
-**Connected** describes the route. Under **Diagnostics → Live relay connections**, **Outside relay** means that a process still has its original access. An app opened from the Dock or another shell may be outside the relay. A successful local test does not cover every helper, system service or existing socket.
+**Connected** describes the route. Open **Settings → Diagnostics** to check each app. An app opened from the Dock or another shell may be outside the relay. A successful local test does not cover every helper, system service or existing socket.
 
 ## What happens during an interruption
 
@@ -77,9 +80,9 @@ If Diagnostics warns about DNS rules, **keep Zaslon running**. macOS may depend 
 <details>
 <summary>Review the optional DNS handoff</summary>
 
-**Diagnostics → Review DNS handoff** shows which existing rules StillGate can use. In normal mode, **Use existing rules** saves that choice after the tunnel and local tests pass. It waits for Zaslon to quit. StillGate never quits Zaslon or changes your system DNS files.
+In normal mode, open **Settings → Diagnostics → Review DNS handoff**. Once the tunnel and local checks pass, choose who can use the relay. StillGate waits for Zaslon to quit. It never quits Zaslon or edits system DNS files.
 
-**These rules apply to the whole Mac.** Only selected processes can use this local HTTPS relay. Other apps, including browsers, may lose access to the affected domains. Stopping the listener or quitting StillGate can also interrupt access. Leave the option off on a working Mac until you have tested your setup.
+**Selected apps only** can leave other apps and browsers without access to the affected domains. **All apps on this Mac** lets other local apps use the relay for those domains. Only selected apps pause in either mode. Quitting StillGate can interrupt access. Test your setup before enabling DNS handoff.
 
 The relay reads the requested server name from the TLS handshake and forwards encrypted data. It does not decrypt the session. Other domains, direct IP traffic, delegated network requests and existing connections can fall outside this path.
 
@@ -87,16 +90,18 @@ The relay reads the requested server name from the TLS handshake and forwards en
 
 ## Updates and recovery
 
-1. Open StillGate normally. Wait for a verified connection, then go to **Settings → Check for updates**. Choose **Update to** followed by the version number. StillGate verifies the signed feed and update archive before installation.
-2. If you see **Update pending**, save your work, close selected apps and resolve any pauses. An active DNS handoff also prevents a restart. Keep a working DNS service available before changing it.
+1. In 0.8.20, use **Settings → Check for updates**. In 0.8.23, open **Settings → Updates** and choose **Check now**. StillGate verifies the signed feed and archive.
+2. Save your work and close selected apps before restarting StillGate. An active DNS handoff, open connections or paused processes can block a restart. Keep a working DNS service available before changing the handoff.
 3. If you use observation mode or isolation without pauses, the update control is hidden. Use the [release page](https://github.com/FlemHW/StillGate/releases) to check versions. GitHub prereleases require a manual download.
 4. If an app stays paused, restore the selected connection, then check **Diagnostics** and **Events**. After a crash, reopen StillGate so it can recover recorded pauses. Avoid resuming a regular app on an unverified route.
 
-When you open the panel on a verified connection, StillGate can check GitHub once a day during that run. You choose when to install. Quit isolated apps before quitting StillGate. Launch them through StillGate again when you return.
+**Automatic updates** is optional in 0.8.23. When enabled, StillGate checks about once an hour and downloads signed updates in the background. A prepared update installs when you quit StillGate or confirm a restart. Protection stops during the restart. Wait for a verified connection before reopening selected apps. Launch isolated sessions through StillGate again.
 
 ## What the tests cover
 
-These checks used private test processes and controlled interruptions on one Apple silicon Mac. They did not disconnect a working Mac from its tunnel.
+During one WARP disconnect on a Mac running build 71, StillGate closed 39 relayed connections and resumed selected processes 1.1 seconds after WARP reported a healthy connection. This test had no independent packet capture.
+
+The following checks used private test processes and controlled interruptions on one Apple silicon Mac.
 
 | Check | Observed result |
 | --- | --- |
